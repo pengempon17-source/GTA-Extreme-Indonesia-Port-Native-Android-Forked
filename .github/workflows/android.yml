@@ -98,8 +98,12 @@ jobs:
           curl -fL -o port/android/third_party/iced/iced-x86-1.21.0.jar \
             https://repo1.maven.org/maven2/io/github/icedland/iced/iced-x86/1.21.0/iced-x86-1.21.0.jar
 
-      - name: Fetch Lua
-        run: python3 port/android/tools/fetch_lua.py
+      - name: Fetch native deps
+        run: |
+          python3 port/android/tools/fetch_iced.py
+          python3 port/android/tools/fetch_lua.py
+          python3 -I port/android/tools/fetch_libarchive.py
+          python3 port/android/tools/fetch_llama.py
         
       - name: Build APK
         working-directory: port/android
